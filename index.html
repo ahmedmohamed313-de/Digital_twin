@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="DigitalTwinApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Twin — Inclusive Employment SaaS Platform</title>
+  <!-- Bootstrap 4 + AngularJS + Google Fonts -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css" />
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --hero-indigo: #231b56;
+      --hero-indigo-light: #2e246d;
+      --gold-cta: #f3b844;
+      --gold-cta-hover: #e5a932;
+      --text-dark: #252439;
+      --text-gray: #707589;
+      --card-border: #f0f2f8;
+      --soft-bg: #f8f9fd;
+      --emerald: #10b981;
+      --rose: #ef4444;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: 'Nunito Sans', 'Cairo', sans-serif;
+      background-color: #ffffff;
+      color: var(--text-dark);
+      margin: 0;
+      overflow-x: hidden;
+    }
+
+    /* ================= HERO & NAVBAR (DEXAM STYLE) ================= */
+    .hero-wrapper {
+      background: linear-gradient(135deg, #1d1648 0%, var(--hero-indigo) 55%, var(--hero-indigo-light) 100%);
+      color: #ffffff;
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 85px;
+    }
+
+    /* Subtle Geometric Waves like Dexam screenshot */
+    .hero-wrapper::before {
+      content: '';
+      position: absolute;
+      width: 680px;
+      height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,255,255,0.045) 0%, transparent 70%);
+      top: -180px;
+      left: -160px;
+      pointer-events: none;
+    }
+
+    .hero-wrapper::after {
+      content: '';
+      position: absolute;
+      width: 750px;
+      height: 750px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.025);
+      bottom: -340px;
+      right: -180px;
+      pointer-events: none;
+    }
+
+    .top-navbar {
+      padding: 26px 0;
+      position: relative;
+      z-index: 5;
+    }
+
+    .brand-logo {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -0.5px;
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none !important;
+    }
+
+    .brand-letter {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 22px;
+      color: #fff;
+    }
+
+    .nav-links-bar {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link-btn {
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 6px 4px;
+      cursor: pointer;
+      position: relative;
+      transition: color 0.2s;
+      outline: none !important;
+    }
+
+    .nav-link-btn:hover, .nav-link-btn.active {
+      color: #ffffff;
+    }
+
+    .nav-link-btn.active::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -3px;
+      height: 2px;
+      background: var(--gold-cta);
+      border-radius: 4px;
+    }
+
+    .hero-content {
+      padding-top: 42px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .hero-headline {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 22px;
+      line-height: 1.65;
+      max-width: 470px;
+    }
+
+    .hero-checklist {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 30px 0;
+    }
+
+    .hero-checklist li {
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.88);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .check-icon {
+      color: var(--gold-cta);
+      font-weight: 900;
+    }
+
+    /* Pill Buttons matching Dexam */
+    .btn-pill-gold {
+      background-color: var(--gold-cta);
+      color: #1f1a3d;
+      font-weight: 800;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 13px 32px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-cta);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 10px 24px rgba(243, 184, 68, 0.28);
+    }
+
+    .btn-pill-gold:hover {
+      background-color: var(--gold-cta-hover);
+      border-color: var(--gold-cta-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-pill-outline {
+      background-color: transparent;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 12.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.55);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-pill-outline:hover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Multi-Device Mockup on Right of Hero */
+    .device-cluster {
+      position: relative;
+      height: 310px;
+      margin-top: 10px;
+    }
+
+    .mock-desktop {
+      width: 78%;
+      height: 220px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 6px solid #e2e8f0;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.35);
+      padding: 14px;
+      color: var(--text-dark);
+      position: absolute;
+      top: 0;
+      left: 0;
+    }
+
+    .mock-laptop {
+      width: 66%;
+      height: 175px;
+      background: #ffffff;
+      border-radius: 10px;
+      border: 5px solid #cbd5e1;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.32);
+      padding: 12px;
+      color: var(--text-dark);
+      position: absolute;
+      bottom: 12px;
+      left: 16%;
+    }
+
+    .mock-mobile {
+      width: 112px;
+      height: 195px;
+      background: #ffffff;
+      border-radius: 16px;
+      border: 5px solid #e2e8f0;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.38);
+      padding: 10px;
+      color: var(--text-dark);
+      position: absolute;
+      bottom: 0;
+      right: 2%;
+      text-align: center;
+    }
+
+    /* ================= FEATURES SECTION (WHITE CLEAN AREA) ================= */
+    .features-section {
+      padding: 75px 0 45px;
+      background: #ffffff;
+    }
+
+    .section-heading {
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+    }
+
+    .section-subtext {
+      color: var(--text-gray);
+      font-size: 14.5px;
+      max-width: 560px;
+      line-height: 1.65;
+      margin-bottom: 38px;
+    }
+
+    .feature-box {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      border-radius: 14px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(35, 27, 86, 0.045);
+      transition: all 0.25s ease;
+      cursor: pointer;
+      height: 100%;
+    }
+
+    .feature-box:hover, .feature-box.active-card {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 36px rgba(35, 27, 86, 0.1);
+      border-color: #d8dcf0;
+    }
+
+    .feature-box.active-card {
+      border: 2px solid var(--hero-indigo);
+    }
+
+    .feature-icon-wrap {
+      width: 50px;
+      height: 50px;
+      margin: 0 auto 14px;
+      border-radius: 12px;
+      background: var(--soft-bg);
+      color: var(--hero-indigo);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-box h5 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      color: var(--text-dark);
+    }
+
+    .feature-box p {
+      font-size: 12.8px;
+      color: var(--text-gray);
+      margin: 0;
+      line-height: 1.55;
+    }
+
+    /* Clean Laptop Frame on Right of Features */
+    .preview-laptop-frame {
+      background: #ffffff;
+      border: 8px solid #e9edf5;
+      border-bottom-width: 14px;
+      border-radius: 16px;
+      box-shadow: 0 20px 50px rgba(35, 27, 86, 0.08);
+      padding: 22px;
+    }
+
+    .preview-laptop-base {
+      height: 10px;
+      background: #dfe4ef;
+      width: 112%;
+      margin-left: -6%;
+      border-radius: 0 0 12px 12px;
+    }
+
+    /* ================= INTERACTIVE MVP WORKSPACE ================= */
+    .workspace-section {
+      padding: 35px 0 85px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--soft-bg) 100%);
+    }
+
+    .workspace-card {
+      background: #ffffff;
+      border: 1px solid #e6eaf2;
+      border-radius: 20px;
+      padding: 34px;
+      box-shadow: 0 18px 45px rgba(35, 27, 86, 0.06);
+    }
+
+    .tab-pills-clean {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+      border-bottom: 1px solid #eef0f6;
+      padding-bottom: 18px;
+    }
+
+    .clean-tab {
+      background: var(--soft-bg);
+      color: var(--text-gray);
+      border: 1px solid #e6eaf2;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      outline: none !important;
+    }
+
+    .clean-tab.active {
+      background: var(--hero-indigo);
+      color: #ffffff;
+      border-color: var(--hero-indigo);
+      box-shadow: 0 8px 20px rgba(35, 27, 86, 0.22);
+    }
+
+    .form-control-clean {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #dce1ec;
+      background: #ffffff;
+      color: var(--text-dark);
+      font-size: 14px;
+      margin-top: 5px;
+    }
+
+    .form-control-clean:focus {
+      border-color: var(--hero-indigo);
+      outline: none;
+    }
+
+    .btn-indigo {
+      background: var(--hero-indigo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-indigo:hover {
+      background: var(--hero-indigo-light);
+      transform: translateY(-1px);
+    }
+
+    /* Game Stages in Clean Light Mode */
+    .light-game-stage {
+      background: var(--soft-bg);
+      border: 2px solid #e2e7f4;
+      border-radius: 18px;
+      padding: 24px;
+      text-align: center;
+      margin-top: 20px;
+      user-select: none;
+    }
+
+    .light-arena {
+      height: 245px;
+      background: #ffffff;
+      border: 2px dashed #cbd5e1;
+      border-radius: 14px;
+      margin-top: 15px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .fruit-btn {
+      position: absolute;
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 2px solid #e2e8f0;
+      font-size: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .shelf-bullseye {
+      width: 74px;
+      height: 74px;
+      border-radius: 50%;
+      border: 3px dashed var(--gold-cta);
+      background: rgba(243, 184, 68, 0.16);
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      transition: all 0.25s ease;
+    }
+
+    .mem-tile-light {
+      background: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px 0;
+      font-size: 36px;
+      cursor: pointer;
+      transition: all 0.15s;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .mem-tile-light:hover {
+      border-color: var(--hero-indigo);
+      transform: translateY(-2px);
+    }
+
+    /* Match Cards & SHAP */
+    .clean-match-card {
+      background: #ffffff;
+      border: 1px solid #e5e9f2;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(35, 27, 86, 0.04);
+    }
+
+    .shap-bar-track {
+      height: 8px;
+      background: #edf0f7;
+      border-radius: 99px;
+      overflow: hidden;
+      flex: 1;
+    }
+
+    .playbook-box {
+      background: #f8faff;
+      border-left: 4px solid var(--hero-indigo);
+      padding: 12px 15px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+      font-size: 13.5px;
+    }
+
+    .emoji-choice {
+      flex: 1;
+      padding: 13px;
+      font-size: 30px;
+      background: #ffffff;
+      border: 2px solid #e5e9f2;
+      border-radius: 12px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .emoji-choice.selected {
+      border-color: var(--hero-indigo);
+      background: #f3f1ff;
+      transform: scale(1.04);
+    }
+  </style>
+</head>
+<body ng-controller="MainCtrl">
+
+  <!-- ==================== HERO SECTION (DEXAM LOOK & FEEL) ==================== -->
+  <header class="hero-wrapper">
+    <div class="container">
+      <!-- Top Navigation -->
+      <div class="top-navbar d-flex justify-content-between align-items-center flex-wrap">
+        <a href="#workspace" class="brand-logo">
+          <span class="brand-letter">D</span>
+          <span>Digital Twin</span>
+        </a>
+
+        <div class="nav-links-bar">
+          <button class="nav-link-btn" ng-class="{'active': activeTab === 1}" ng-click="goToWorkspace(1)">Assessment</button>
+          <button class="nav-link-btn" ng-class="{'active': activeTab === 2}" ng-click="goToWorkspace(2)">Workplace Scan</button>
+          <button class="nav-link-btn" ng-class="{'active': activeTab === 3}" ng-click="goToWorkspace(3)">AI Fit & SHAP</button>
+          <button class="nav-link-btn" ng-class="{'active': activeTab === 4}" ng-click="goToWorkspace(4)">Retention</button>
+          <button class="nav-link-btn" ng-class="{'active': activeTab === 5}" ng-click="goToWorkspace(5)">Pricing & ROI</button>
+          <button class="btn-pill-outline py-1 px-3" style="font-size:11.5px;" ng-click="toggleLang()">
+            🔊 {{ voiceLang === 'en-US' ? 'عربي' : 'EN' }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Hero Body -->
+      <div class="row align-items-center hero-content">
+        <div class="col-lg-6 mb-4 mb-lg-0">
+          <h1 class="hero-headline">Turn Disability Inclusion Into a Job That Lasts</h1>
+          <p class="hero-lead">
+            AI-powered capability games, mobile workplace sensors, and 3-emoji daily retention tracking built for Egyptian Law No. 10 of 2018.
+          </p>
+
+          <ul class="hero-checklist">
+            <li><span class="check-icon">✓</span> 10-Minute Voice & Image Tablet Capability Games</li>
+            <li><span class="check-icon">✓</span> Explainable AI Fit (Gradient Boosted Trees + SHAP)</li>
+            <li><span class="check-icon">✓</span> Law 151/2020 Pseudonymized Adaptation Playbooks</li>
+          </ul>
+
+          <div class="d-flex flex-wrap" style="gap: 14px;">
+            <button class="btn-pill-outline" ng-click="goToWorkspace(3)">VIEW AI MATCHES</button>
+            <button class="btn-pill-gold" ng-click="goToWorkspace(1)">START ASSESSMENT</button>
+          </div>
+        </div>
+
+        <!-- Multi-Device White Mockup Cluster (Matching Screenshot Right Side) -->
+        <div class="col-lg-6 d-none d-md-block">
+          <div class="device-cluster">
+            <!-- Desktop Screen -->
+            <div class="mock-desktop">
+              <div class="d-flex justify-content-between align-items-center border-bottom pb-2 mb-2">
+                <span style="font-size:11px; font-weight:800; color:#231b56;">DIGITAL TWIN ANALYTICS</span>
+                <span class="badge badge-success" style="font-size:10px;">GBT + SHAP Active</span>
+              </div>
+              <div class="row text-center mt-2">
+                <div class="col-4">
+                  <div style="font-size:18px; font-weight:900; color:#231b56;">{{candidates.length}}</div>
+                  <div style="font-size:10px; color:#707589;">Youth Profiles</div>
+                </div>
+                <div class="col-4">
+                  <div style="font-size:18px; font-weight:900; color:#10b981;">92.4%</div>
+                  <div style="font-size:10px; color:#707589;">Adapted Fit</div>
+                </div>
+                <div class="col-4">
+                  <div style="font-size:18px; font-weight:900; color:#f3b844;">{{workplaces.length}}</div>
+                  <div style="font-size:10px; color:#707589;">Workplaces</div>
+                </div>
+              </div>
+              <svg viewBox="0 0 260 55" class="w-100 mt-3">
+                <path d="M5 45 Q 45 15, 85 32 T 165 18 T 255 10" fill="none" stroke="#231b56" stroke-width="3"/>
+                <path d="M5 48 Q 55 35, 105 40 T 255 25" fill="none" stroke="#f3b844" stroke-width="2" stroke-dasharray="4"/>
+              </svg>
+            </div>
+
+            <!-- Laptop Screen -->
+            <div class="mock-laptop">
+              <div style="font-size:10.5px; font-weight:800; color:#231b56;">Adaptation Playbook</div>
+              <div class="mt-2 p-2 rounded" style="background:#f8f9fd; font-size:10px; color:#475569;">
+                ✓ Noise-canceling headset (&gt;68 dB)<br/>
+                ✓ 3-Step laminated visual cards<br/>
+                ✓ Self-paced 10-item batch bins
+              </div>
+            </div>
+
+            <!-- Mobile Screen -->
+            <div class="mock-mobile">
+              <div style="font-size:9.5px; font-weight:800; color:#231b56; margin-top:4px;">Daily Check-In</div>
+              <div style="font-size:22px; margin:12px 0;">😊 😐 😣</div>
+              <div style="font-size:9px; background:#ecfdf5; color:#047857; padding:4px; border-radius:6px; font-weight:700;">
+                Retention Safe
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== 4 FEATURE CARDS + LAPTOP PREVIEW ==================== -->
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-heading">Our Core Platform Pillars</h2>
+      <p class="section-subtext">
+        Click any pillar below to jump directly into the live interactive tool. Every module feeds one unified FastAPI + Machine Learning Digital Twin engine.
+      </p>
+
+      <div class="row align-items-center">
+        <!-- 2x2 Minimal Cards Grid (Left) -->
+        <div class="col-lg-6">
+          <div class="row">
+            <div class="col-sm-6 mb-4">
+              <div class="feature-box" ng-class="{'active-card': activeTab === 1}" ng-click="goToWorkspace(1)">
+                <div class="feature-icon-wrap">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
+                </div>
+                <h5>10-Min Capability Play</h5>
+                <p>Three voice-guided tablet games measuring focus, motor precision & sensory comfort.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 mb-4">
+              <div class="feature-box" ng-class="{'active-card': activeTab === 2}" ng-click="goToWorkspace(2)">
+                <div class="feature-icon-wrap">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h6"/></svg>
+                </div>
+                <h5>Workplace Sensor Scan</h5>
+                <p>1-minute mobile walkthrough capturing real decibel noise, lighting & task effort.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6 mb-4 mb-sm-0">
+              <div class="feature-box" ng-class="{'active-card': activeTab === 3}" ng-click="goToWorkspace(3)">
+                <div class="feature-icon-wrap">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+                </div>
+                <h5>Law 151/2020 Data Safety</h5>
+                <p>Pseudonymized IDs & SHAP AI playbooks without exposing raw medical labels.</p>
+              </div>
+            </div>
+
+            <div class="col-sm-6">
+              <div class="feature-box" ng-class="{'active-card': activeTab === 4}" ng-click="goToWorkspace(4)">
+                <div class="feature-icon-wrap">
+                  <svg width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/></svg>
+                </div>
+                <h5>3-Day Dip Retention</h5>
+                <p>10-second emoji check-ins & Logistic Regression alerts before resignation happens.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Clean White Laptop Analytics Preview (Right) -->
+        <div class="col-lg-6 mt-4 mt-lg-0">
+          <div class="preview-laptop-frame">
+            <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+              <div>
+                <div style="font-size:13px; font-weight:800; color:#231b56;">Live Inclusion Telemetry Overview</div>
+                <div style="font-size:11.5px; color:#707589;">Egyptian Law No. 10 of 2018 (5% Quota Compliance)</div>
+              </div>
+              <span class="badge badge-pill" style="background:#fef3c7; color:#92400e; font-weight:800; padding:6px 12px;">
+                Break-Even: 16 Companies
+              </span>
+            </div>
+
+            <div class="row text-center mb-3">
+              <div class="col-4 border-right">
+                <div style="font-size:22px; font-weight:900; color:#231b56;">5%</div>
+                <div style="font-size:11px; color:#707589;">Legal Hiring Quota</div>
+              </div>
+              <div class="col-4 border-right">
+                <div style="font-size:22px; font-weight:900; color:#10b981;">{{candidates.length}}</div>
+                <div style="font-size:11px; color:#707589;">Assessed Candidates</div>
+              </div>
+              <div class="col-4">
+                <div style="font-size:22px; font-weight:900; color:#f3b844;">1.20M</div>
+                <div style="font-size:11px; color:#707589;">Year-1 Target (EGP)</div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded" style="background:#f8f9fd; border:1px solid #eef0f6;">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <span style="font-size:12px; font-weight:700;"> retention-vs-placement signal</span>
+                <span style="font-size:11px; color:#10b981; font-weight:800;">● ML Models Ready</span>
+              </div>
+              <svg viewBox="0 0 320 65" class="w-100">
+                <path d="M0 50 C 40 20, 80 55, 120 30 C 160 5, 200 45, 240 20 C 280 5, 300 25, 320 12" fill="none" stroke="#231b56" stroke-width="2.5"/>
+              </svg>
+            </div>
+          </div>
+          <div class="preview-laptop-base"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== INTERACTIVE MVP WORKSPACE ==================== -->
+  <section id="workspace" class="workspace-section">
+    <div class="container">
+      <div class="workspace-card">
+
+        <!-- Interactive Step Switcher -->
+        <div class="tab-pills-clean">
+          <button class="clean-tab" ng-class="{'active': activeTab === 1}" ng-click="setTab(1)">01 • Youth Tablet Games</button>
+          <button class="clean-tab" ng-class="{'active': activeTab === 2}" ng-click="setTab(2)">02 • Workplace Sensor Scan</button>
+          <button class="clean-tab" ng-class="{'active': activeTab === 3}" ng-click="setTab(3)">03 • AI Match (GBT + SHAP)</button>
+          <button class="clean-tab" ng-class="{'active': activeTab === 4}" ng-click="setTab(4)">04 • 3-Emoji Retention Alert</button>
+          <button class="clean-tab" ng-class="{'active': activeTab === 5}" ng-click="setTab(5)">05 • SaaS ROI Calculator</button>
+        </div>
+
+        <!-- ==================== TAB 1: TABLET GAMES ==================== -->
+        <div ng-if="activeTab === 1">
+          <div class="d-flex justify-content-between align-items-start flex-wrap mb-3">
+            <div>
+              <h3 style="font-size:22px; font-weight:800;">Step 1: Turn Play into a Youth Capability Profile</h3>
+              <p class="text-muted mb-0" style="font-size:14px;">Three culturally adapted voice-and-image tablet games co-designed with therapists. Never a pass/fail filter.</p>
+            </div>
+            <button class="btn-pill-gold py-2 px-3 mt-2 mt-sm-0" ng-click="speak('Welcome! Enter your first name and start playing.', 'أهلاً بك! اكتب اسمك وابدأ الألعاب الثلاث')">
+              🔊 Read Aloud
+            </button>
+          </div>
+
+          <!-- Setup Card -->
+          <div ng-if="assessment.stage === 'setup'" class="p-4 rounded mt-3" style="background:var(--soft-bg); border:1px solid #e6eaf2;">
+            <div style="max-width:400px;">
+              <label class="font-weight-bold" style="font-size:13px;">Candidate First Name / Nickname</label>
+              <input type="text" class="form-control-clean" ng-model="assessment.name" placeholder="e.g., Mariam or Omar" />
+            </div>
+
+            <div class="d-flex align-items-start mt-3 p-3 bg-white rounded border">
+              <input type="checkbox" ng-model="assessment.consent" style="width:18px; height:18px; margin-top:3px; margin-right:12px;" />
+              <div style="font-size:13px; color:var(--text-gray);">
+                <strong style="color:var(--text-dark);">Accessible Privacy Consent (Egyptian Law No. 151 of 2020):</strong>
+                Gameplay telemetry is pseudonymized (<code>DT-XXXX</code>). Employers only see recommended workplace adaptations (headphones, visual cards), never raw clinical metrics.
+              </div>
+            </div>
+
+            <button class="btn-indigo mt-4" ng-click="startAssessment()">▶ Launch 3-Game Tablet Assessment</button>
+          </div>
+
+          <!-- GAME 1 -->
+          <div class="light-game-stage" ng-if="assessment.stage === 'game1'">
+            <div class="d-flex justify-content-between font-weight-bold" style="font-size:12.5px; color:var(--hero-indigo);">
+              <span>GAME 1 OF 3 • REACTION & FOCUS</span>
+              <span>ROUND {{g1.round}} / {{g1.maxRounds}}</span>
+            </div>
+            <h4 class="font-weight-bold mt-2">Tap ONLY the Fresh Green Apple 🍏 — Ignore the Chili 🌶️!</h4>
+            <div class="light-arena">
+              <button class="fruit-btn" ng-if="g1.visible" ng-style="{'top': g1.top, 'left': g1.left}" ng-click="tapG1Fruit()">
+                {{g1.symbol}}
+              </button>
+            </div>
+          </div>
+
+          <!-- GAME 2 -->
+          <div class="light-game-stage" ng-if="assessment.stage === 'game2'">
+            <div class="d-flex justify-content-between font-weight-bold" style="font-size:12.5px; color:#b45309;">
+              <span>GAME 2 OF 3 • FINE MOTOR PRECISION</span>
+              <span>ITEM {{g2.step + 1}} / 3</span>
+            </div>
+            <h4 class="font-weight-bold mt-2">Tap Directly Inside the Glowing Shelf Target 🎯</h4>
+            <div class="light-arena" ng-click="tapG2Shelf($event)" style="cursor:crosshair; border-bottom:6px solid #d97706;">
+              <div id="bullseyeEl" class="shelf-bullseye" ng-style="{'top': g2.currentPos.top + 'px', 'left': g2.currentPos.left + 'px'}">🧃</div>
+            </div>
+          </div>
+
+          <!-- GAME 3 -->
+          <div class="light-game-stage" ng-if="assessment.stage === 'game3'">
+            <div class="d-flex justify-content-between font-weight-bold" style="font-size:12.5px; color:var(--hero-indigo);">
+              <span>GAME 3 OF 3 • WORKING MEMORY & SENSORY COMFORT</span>
+              <span>PHASE {{g3.phase}} / 2</span>
+            </div>
+            <h4 class="font-weight-bold mt-2">Memorize the Bakery Order, Then Tap in the Same Order</h4>
+            <p class="text-muted mb-2" style="font-size:13.5px;">{{g3.status}}</p>
+
+            <div class="bg-white border rounded mx-auto my-3 d-flex align-items-center justify-content-center" style="max-width:440px; height:88px; font-size:42px;">
+              {{g3.display}}
+            </div>
+
+            <div class="row mx-auto" style="max-width:440px;">
+              <div class="col-3 px-1"><button class="mem-tile-light w-100" ng-click="tapMemoryTile('🥐')">🥐</button></div>
+              <div class="col-3 px-1"><button class="mem-tile-light w-100" ng-click="tapMemoryTile('🍞')">🍞</button></div>
+              <div class="col-3 px-1"><button class="mem-tile-light w-100" ng-click="tapMemoryTile('🧀')">🧀</button></div>
+              <div class="col-3 px-1"><button class="mem-tile-light w-100" ng-click="tapMemoryTile('🥛')">🥛</button></div>
+            </div>
+
+            <div ng-if="g3.showComfortAsk" class="mt-4 pt-3 border-top">
+              <p class="font-weight-bold mb-3">How did the simulated market background sound feel?</p>
+              <div class="d-flex justify-content-center flex-wrap" style="gap:10px;">
+                <button class="btn-indigo" ng-click="submitTelemetry(1.0)">😊 Comfortable</button>
+                <button class="btn-pill-gold" ng-click="submitTelemetry(0.65)">😐 Slightly Loud</button>
+                <button class="btn btn-outline-danger rounded-pill px-4 font-weight-bold" ng-click="submitTelemetry(0.35)">😣 Too Loud</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- DONE -->
+          <div ng-if="assessment.stage === 'done'" class="p-4 rounded mt-3" style="background:#ecfdf5; border:1px solid #a7f3d0;">
+            <h4 class="font-weight-bold" style="color:#065f46;">✅ Pseudonymized Capability Twin Created!</h4>
+            <p class="mb-2" style="font-size:14px;">
+              Candidate <strong>{{assessment.result.display_name}}</strong> saved securely as <strong>{{assessment.result.pseudonym_id}}</strong>.
+            </p>
+            <div class="d-flex flex-wrap my-3" style="gap:8px;">
+              <span ng-repeat="b in assessment.result.strengths_badges" class="badge badge-pill px-3 py-2" style="background:#d1fae5; color:#065f46; font-size:12.5px;">
+                ★ {{b}}
+              </span>
+            </div>
+            <button class="btn-indigo mr-2" ng-click="setTab(3)">View AI Workplace Matches →</button>
+            <button class="btn btn-outline-secondary rounded-pill px-4 font-weight-bold" ng-click="resetAssessment()">Assess Another Youth</button>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 2: WORKPLACE SENSOR ==================== -->
+        <div ng-if="activeTab === 2">
+          <h3 style="font-size:22px; font-weight:800;">Step 2: Measure the Workplace Where the Job Actually Happens</h3>
+          <p class="text-muted" style="font-size:14px;">Record a live microphone decibel sample or adjust workplace sensors for Packaging, Shelf Stocking, Sorting, or Hospitality.</p>
+
+          <div class="row mt-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <div class="p-4 rounded h-100" style="background:var(--hero-indigo); color:#fff;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <span style="font-size:11.5px; font-weight:800; color:var(--gold-cta); text-transform:uppercase;">1-Minute Walkthrough Sensor</span>
+                  <span style="font-size:12px; opacity:0.85;">{{sensorStatus}}</span>
+                </div>
+
+                <div class="row">
+                  <div class="col-6">
+                    <div class="p-3 rounded" style="background:rgba(255,255,255,0.08);">
+                      <div style="font-size:12px; opacity:0.75;">Ambient Noise</div>
+                      <div style="font-size:28px; font-weight:900; color:var(--gold-cta);">{{wpForm.noise_db}} dB</div>
+                      <input type="range" min="40" max="95" ng-model="wpForm.noise_db" class="w-100 mt-2" />
+                    </div>
+                  </div>
+                  <div class="col-6">
+                    <div class="p-3 rounded" style="background:rgba(255,255,255,0.08);">
+                      <div style="font-size:12px; opacity:0.75;">Illumination</div>
+                      <div style="font-size:28px; font-weight:900; color:#38bdf8;">{{wpForm.light_lux}} lx</div>
+                      <input type="range" min="200" max="900" ng-model="wpForm.light_lux" class="w-100 mt-2" />
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn-pill-gold w-100 mt-4" ng-click="captureMicrophone()" ng-disabled="isRecordingMic">
+                  🎙️ {{ isRecordingMic ? 'Sampling Room Acoustics...' : 'Capture Live Room Noise via Mic (5s)' }}
+                </button>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="mb-3">
+                <label class="font-weight-bold" style="font-size:13px;">Company / Branch Name</label>
+                <input type="text" class="form-control-clean" ng-model="wpForm.company_name" />
+              </div>
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="font-weight-bold" style="font-size:13px;">Target Role</label>
+                  <select class="form-control-clean" ng-model="wpForm.role_type">
+                    <option value="Packaging">Packaging</option>
+                    <option value="Shelf Stocking">Shelf Stocking</option>
+                    <option value="Sorting">Sorting</option>
+                    <option value="Hospitality">Hospitality</option>
+                  </select>
+                </div>
+                <div class="col-6 mb-3">
+                  <label class="font-weight-bold" style="font-size:13px;">Physical Effort</label>
+                  <select class="form-control-clean" ng-model="wpForm.physical_effort">
+                    <option value="Low">Low</option>
+                    <option value="Medium">Medium</option>
+                    <option value="High">High</option>
+                  </select>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-6 mb-3">
+                  <label class="font-weight-bold" style="font-size:13px;">Workflow Pace</label>
+                  <select class="form-control-clean" ng-model="wpForm.task_pace">
+                    <option value="Self-paced">Self-paced</option>
+                    <option value="Moderate">Moderate</option>
+                    <option value="Fast">Fast</option>
+                  </select>
+                </div>
+                <div class="col-6 mb-3">
+                  <label class="font-weight-bold" style="font-size:13px;">Instructions</label>
+                  <select class="form-control-clean" ng-model="wpForm.instruction_mode">
+                    <option value="Verbal">Verbal</option>
+                    <option value="Visual">Visual</option>
+                    <option value="Mixed">Mixed</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn-indigo w-100 mt-2" ng-click="saveWorkplace()">Save Workplace Digital Twin & Run AI Match →</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 3: AI MATCH & SHAP ==================== -->
+        <div ng-if="activeTab === 3">
+          <div class="d-flex justify-content-between align-items-center flex-wrap mb-4">
+            <div>
+              <h3 style="font-size:22px; font-weight:800;">Step 3: Explainable AI Fit (GBT + SHAP) & Adaptation Playbook</h3>
+              <p class="text-muted mb-0" style="font-size:14px;">Gradient-Boosted Trees predict compatibility and simulate the exact boost after workplace accommodations.</p>
+            </div>
+            <div style="min-width:270px;" class="mt-2 mt-md-0">
+              <select class="form-control-clean font-weight-bold" ng-model="selectedWorkplaceId" ng-options="w.id as (w.company_name + ' — ' + w.role_type + ' (' + w.noise_db + ' dB)') for w in workplaces" ng-change="fetchMatches()"></select>
+            </div>
+          </div>
+
+          <div class="clean-match-card" ng-repeat="m in matches">
+            <div class="d-flex justify-content-between align-items-center flex-wrap border-bottom pb-3 mb-3">
+              <div>
+                <span class="badge badge-pill px-3 py-1" style="background:#eef2ff; color:var(--hero-indigo); font-weight:800;">{{m.fit_summary}}</span>
+                <span class="text-muted ml-2" style="font-size:12px;">🧠 {{m.model_used}}</span>
+                <h4 class="font-weight-bold mt-2 mb-0" style="font-size:19px;">{{m.candidate_label}}</h4>
+              </div>
+
+              <div class="d-flex align-items-center mt-2 mt-sm-0" style="gap:18px;">
+                <div class="text-right">
+                  <div style="font-size:11.5px; color:var(--text-gray);">Unadapted Fit</div>
+                  <div style="font-size:19px; font-weight:800;">{{m.compatibility_score}}%</div>
+                </div>
+                <div class="p-2 px-3 rounded text-right" style="background:#ecfdf5; border:1px solid #a7f3d0;">
+                  <div style="font-size:11px; font-weight:800; color:#047857;">WITH PLAYBOOK</div>
+                  <div style="font-size:24px; font-weight:900; color:#059669;">{{m.projected_score_with_playbook}}%</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-6 mb-3 mb-md-0">
+                <div style="font-size:12px; font-weight:800; color:var(--text-gray); text-transform:uppercase; margin-bottom:10px;">
+                  SHAP Feature Contributions (Points)
+                </div>
+                <div ng-repeat="f in m.shap_features" class="d-flex align-items-center mb-2" style="gap:10px; font-size:12.5px;">
+                  <span style="width:175px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="{{f.feature}}">{{f.feature}}</span>
+                  <div class="shap-bar-track">
+                    <div ng-style="{'width': shapWidth(f.shap_impact), 'height':'100%', 'background': f.shap_impact >= 0 ? '#10b981' : '#ef4444'}"></div>
+                  </div>
+                  <strong style="width:45px; text-align:right;" ng-style="{'color': f.shap_impact >= 0 ? '#059669' : '#dc2626'}">
+                    {{f.shap_impact >= 0 ? '+' : ''}}{{f.shap_impact}}
+                  </strong>
+                </div>
+              </div>
+
+              <div class="col-md-6">
+                <div style="font-size:12px; font-weight:800; color:var(--hero-indigo); text-transform:uppercase; margin-bottom:10px;">
+                  📋 Manager Workplace Adaptation Playbook
+                </div>
+                <div class="playbook-box" ng-repeat="p in m.adaptation_playbook">
+                  <strong>{{p.category}}:</strong> <span class="text-muted">{{p.action}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 4: RETENTION ENGINE ==================== -->
+        <div ng-if="activeTab === 4">
+          <h3 style="font-size:22px; font-weight:800;">Step 4: Catch Friction Before It Becomes Resignation</h3>
+          <p class="text-muted" style="font-size:14px;">10-second daily 3-emoji check-ins power our Logistic Regression Resignation Risk model & 3-Day Dip escalation alert.</p>
+
+          <div class="row p-3 rounded my-3 mx-0" style="background:var(--soft-bg); border:1px solid #e6eaf2;">
+            <div class="col-md-6 mb-2 mb-md-0">
+              <label style="font-size:11.5px; font-weight:800; color:var(--text-gray);">HIRED EMPLOYEE</label>
+              <select class="form-control-clean" ng-model="retention.candidate_id" ng-options="c.id as (c.display_name + ' (' + c.pseudonym_id + ')') for c in candidates" ng-change="loadRetentionStatus()"></select>
+            </div>
+            <div class="col-md-6">
+              <label style="font-size:11.5px; font-weight:800; color:var(--text-gray);">ASSIGNED WORKPLACE</label>
+              <select class="form-control-clean" ng-model="retention.workplace_id" ng-options="w.id as (w.company_name + ' — ' + w.role_type) for w in workplaces" ng-change="loadRetentionStatus()"></select>
+            </div>
+          </div>
+
+          <div ng-if="retention.state.three_day_dip_alert || retention.state.retention_risk_pct >= 60" class="p-3 rounded mb-4" style="background:#fef2f2; border:2px solid #ef4444; color:#991b1b;">
+            <div style="font-size:11.5px; font-weight:900; text-transform:uppercase;">🚨 Escalate • 3-Day Friction Dip Detected</div>
+            <div style="font-size:17px; font-weight:800;" class="mt-1">ML Resignation Risk: {{retention.state.retention_risk_pct}}% ({{retention.state.retention_risk_label}})</div>
+            <div style="font-size:13.5px;" class="mt-1">{{retention.state.recommended_intervention}}</div>
+          </div>
+
+          <div class="row">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <div class="p-4 rounded border">
+                <h5 class="font-weight-bold" style="font-size:16px;">Log Today's 10-Second Check-In</h5>
+
+                <label class="mt-3 mb-1" style="font-size:13px; font-weight:700;">Employee Check-In</label>
+                <div class="d-flex" style="gap:10px;">
+                  <button class="emoji-choice" ng-class="{'selected': retention.employee_emoji === 3}" ng-click="retention.employee_emoji = 3">😊</button>
+                  <button class="emoji-choice" ng-class="{'selected': retention.employee_emoji === 2}" ng-click="retention.employee_emoji = 2">😐</button>
+                  <button class="emoji-choice" ng-class="{'selected': retention.employee_emoji === 1}" ng-click="retention.employee_emoji = 1">😣</button>
+                </div>
+
+                <label class="mt-3 mb-1" style="font-size:13px; font-weight:700;">Manager Check-In</label>
+                <div class="d-flex" style="gap:10px;">
+                  <button class="emoji-choice" ng-class="{'selected': retention.manager_emoji === 3}" ng-click="retention.manager_emoji = 3">😊</button>
+                  <button class="emoji-choice" ng-class="{'selected': retention.manager_emoji === 2}" ng-click="retention.manager_emoji = 2">😐</button>
+                  <button class="emoji-choice" ng-class="{'selected': retention.manager_emoji === 1}" ng-click="retention.manager_emoji = 1">😣</button>
+                </div>
+
+                <label class="mt-3 mb-1" style="font-size:13px; font-weight:700;">Specific Friction Tag</label>
+                <select class="form-control-clean" ng-model="retention.friction_tag">
+                  <option value="None">None — Smooth Shift</option>
+                  <option value="Noise">Loud Noise / Crowding</option>
+                  <option value="Task Speed">Task Pace Too Fast</option>
+                  <option value="Unclear Steps">Unclear Verbal Steps</option>
+                  <option value="Fatigue">Physical Standing / Fatigue</option>
+                </select>
+
+                <div class="d-flex mt-4" style="gap:10px;">
+                  <button class="btn-indigo flex-grow-1" ng-click="submitDailyCheckin()">Submit Check-In</button>
+                  <button class="btn-pill-gold py-2 px-3" ng-click="simulateDip()">⚡ Simulate 3-Day Dip</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="p-4 rounded border h-100">
+                <div class="d-flex justify-content-between align-items-center border-bottom pb-3 mb-3">
+                  <div>
+                    <div style="font-size:11.5px; font-weight:800; color:var(--text-gray);">LOGISTIC REGRESSION MODEL</div>
+                    <div class="font-weight-bold">{{retention.state.retention_risk_label || 'Stable'}}</div>
+                  </div>
+                  <div style="font-size:28px; font-weight:900;" ng-style="{'color': retention.state.retention_risk_pct >= 60 ? '#dc2626' : '#059669'}">
+                    {{retention.state.retention_risk_pct || 12}}%
+                  </div>
+                </div>
+
+                <div style="max-height:260px; overflow-y:auto;">
+                  <p ng-if="!retention.state.history.length" class="text-muted" style="font-size:13.5px;">No check-ins logged yet.</p>
+                  <div ng-repeat="h in retention.state.history | orderBy:'-day'" class="d-flex justify-content-between align-items-center p-2 px-3 mb-2 rounded" style="background:var(--soft-bg); font-size:13px;">
+                    <strong>Day {{h.day}}</strong>
+                    <span>Emp: {{emojiIcon[h.employee_emoji]}} | Mgr: {{emojiIcon[h.manager_emoji]}}</span>
+                    <span class="badge badge-light border">{{h.friction_tag}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================== TAB 5: SAAS ROI SIMULATOR ==================== -->
+        <div ng-if="activeTab === 5">
+          <h3 style="font-size:22px; font-weight:800;">Step 5: B2B SaaS Pricing & Break-Even Simulator</h3>
+          <p class="text-muted" style="font-size:14px;">3,000 EGP monthly company subscription + 2,000 EGP 90-day durable employment success fee. Break-even at 16 companies.</p>
+
+          <div class="row mt-4">
+            <div class="col-md-6 mb-4 mb-md-0">
+              <div class="p-4 rounded border" style="background:var(--soft-bg);">
+                <div class="d-flex justify-content-between font-weight-bold mb-1">
+                  <span>Active Subscribed Companies</span>
+                  <span style="color:var(--hero-indigo);">{{biz.companies}} Companies</span>
+                </div>
+                <input type="range" min="5" max="100" ng-model="biz.companies" class="w-100 mb-4" />
+
+                <div class="d-flex justify-content-between font-weight-bold mb-1">
+                  <span>90-Day Retained Hires / Company</span>
+                  <span style="color:#059669;">{{biz.hiresPerCompany}} Hires ({{biz.companies * biz.hiresPerCompany}} Total)</span>
+                </div>
+                <input type="range" min="1" max="5" ng-model="biz.hiresPerCompany" class="w-100" />
+              </div>
+            </div>
+
+            <div class="col-md-6">
+              <div class="row">
+                <div class="col-6">
+                  <div class="p-4 rounded border text-center">
+                    <div style="font-size:12px; font-weight:800; color:var(--text-gray);">ANNUAL REVENUE</div>
+                    <div style="font-size:26px; font-weight:900; color:var(--hero-indigo);" class="mt-1">{{ (annualRevenue() / 1000000) | number:2 }}M EGP</div>
+                  </div>
+                </div>
+                <div class="col-6">
+                  <div class="p-4 rounded border text-center">
+                    <div style="font-size:12px; font-weight:800; color:var(--text-gray);">NET ANNUAL PROFIT</div>
+                    <div style="font-size:26px; font-weight:900;" class="mt-1" ng-style="{'color': annualNetProfit() >= 0 ? '#059669' : '#dc2626'}">
+                      {{ (annualNetProfit() / 1000) | number:0 }}K EGP
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="p-3 rounded mt-3 text-center font-weight-bold" style="background:#fef3c7; color:#92400e; font-size:13.5px;">
+                <span ng-if="biz.companies >= 16">✓ {{biz.companies - 16}} Companies Above 16-Company Break-Even Target</span>
+                <span ng-if="biz.companies < 16">{{16 - biz.companies}} More Companies Needed for Break-Even</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ANGULARJS CONTROLLER ==================== -->
+  <script>
+    const app = angular.module('DigitalTwinApp', []);
+
+    app.controller('MainCtrl', ['$scope', '$http', '$timeout', '$interval', function($scope, $http, $timeout, $interval) {
+      $scope.activeTab = 1;
+      $scope.voiceLang = 'en-US';
+      $scope.candidates = [];
+      $scope.workplaces = [];
+      $scope.matches = [];
+
+      $scope.assessment = { name: '', consent: true, stage: 'setup', result: null };
+      $scope.g1 = { round: 0, maxRounds: 6, symbol: '🍏', isTarget: true, visible: false, top: '40%', left: '45%' };
+      $scope.g2 = { step: 0, positions: [{top: 45, left: 90}, {top: 130, left: 260}, {top: 75, left: 180}], currentPos: {top: 45, left: 90} };
+      $scope.g3 = { phase: 1, display: '⏳', status: 'Watch sequence carefully...', showComfortAsk: false };
+
+      let telemetry = {}, g1AppearedAt = 0, g1Timer = null;
+      let targetSeq = [], playerSeq = [], acceptingMemory = false;
+      let noiseCtx = null, noiseSource = null;
+
+      $scope.wpForm = {
+        company_name: 'Cairo Fresh Hypermarket',
+        role_type: 'Shelf Stocking',
+        noise_db: 64,
+        light_lux: 520,
+        physical_effort: 'Medium',
+        task_pace: 'Moderate',
+        instruction_mode: 'Verbal'
+      };
+      $scope.sensorStatus = 'Idle';
+      $scope.isRecordingMic = false;
+
+      $scope.selectedWorkplaceId = null;
+      $scope.retention = { candidate_id: null, workplace_id: null, employee_emoji: 3, manager_emoji: 3, friction_tag: 'None', state: null };
+      $scope.biz = { companies: 30, hiresPerCompany: 2, monthlySub: 3000, successFee: 2000, fixedAnnualCost: 480000 };
+      $scope.emojiIcon = { 3: '😊', 2: '😐', 1: '😣' };
+
+      $scope.speak = function(enText, arText) {
+        if (!('speechSynthesis' in window)) return;
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance($scope.voiceLang === 'ar-EG' ? (arText || enText) : enText);
+        msg.lang = $scope.voiceLang;
+        msg.rate = 0.95;
+        window.speechSynthesis.speak(msg);
+      };
+
+      $scope.toggleLang = function() {
+        $scope.voiceLang = $scope.voiceLang === 'en-US' ? 'ar-EG' : 'en-US';
+        $scope.speak('English voice active', 'تم تفعيل التوجيه الصوتي العربي');
+      };
+
+      $scope.setTab = function(tab) {
+        $scope.activeTab = tab;
+        if (tab === 3) $scope.loadWorkplacesAndMatches();
+        if (tab === 4) $scope.initRetentionTab();
+      };
+
+      $scope.goToWorkspace = function(tab) {
+        $scope.setTab(tab);
+        const el = document.getElementById('workspace');
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      };
+
+      $scope.refreshLists = function() {
+        $http.get('/api/candidates').then(res => { $scope.candidates = res.data; });
+        $http.get('/api/workplaces').then(res => { $scope.workplaces = res.data; });
+      };
+      $scope.refreshLists();
+
+      $scope.startAssessment = function() {
+        if (!$scope.assessment.consent) { alert('Consent under Law No. 151 of 2020 is required.'); return; }
+        telemetry = { rts: [], hits: 0, valid: 0, mistakes: 0, offsets: [], calmMem: 0, noisyMem: 0 };
+        $scope.assessment.stage = 'game1';
+        $scope.g1.round = 0;
+        $scope.speak('Tap only the green apple!', 'اضغط على التفاحة الخضراء فقط');
+        nextG1Round();
+      };
+
+      function nextG1Round() {
+        $scope.g1.visible = false;
+        if ($scope.g1.round >= $scope.g1.maxRounds) { startGame2(); return; }
+        $scope.g1.round++;
+        $timeout(function() {
+          $scope.g1.isTarget = ($scope.g1.round !== 3 && $scope.g1.round !== 5);
+          if ($scope.g1.isTarget) telemetry.valid++;
+          $scope.g1.symbol = $scope.g1.isTarget ? '🍏' : '🌶️';
+          $scope.g1.left = Math.floor(12 + Math.random() * 68) + '%';
+          $scope.g1.top = Math.floor(15 + Math.random() * 52) + '%';
+          $scope.g1.visible = true;
+          g1AppearedAt = performance.now();
+          if (g1Timer) $timeout.cancel(g1Timer);
+          g1Timer = $timeout(nextG1Round, 1550);
+        }, 550);
+      }
+
+      $scope.tapG1Fruit = function() {
+        if (g1Timer) $timeout.cancel(g1Timer);
+        const latency = performance.now() - g1AppearedAt;
+        if ($scope.g1.isTarget) { telemetry.rts.push(latency); telemetry.hits++; } else { telemetry.mistakes++; }
+        nextG1Round();
+      };
+
+      function startGame2() {
+        $scope.assessment.stage = 'game2';
+        $scope.g2.step = 0;
+        $scope.g2.currentPos = $scope.g2.positions[0];
+        $scope.speak('Tap inside the glowing circle.', 'اضغط في منتصف الدائرة');
+      }
+
+      $scope.tapG2Shelf = function($event) {
+        const targetEl = document.getElementById('bullseyeEl');
+        if (!targetEl) return;
+        const rect = targetEl.getBoundingClientRect();
+        const dist = Math.hypot($event.clientX - (rect.left + rect.width / 2), $event.clientY - (rect.top + rect.height / 2));
+        telemetry.offsets.push(dist);
+        $scope.g2.step++;
+        if ($scope.g2.step >= 3) startGame3();
+        else $scope.g2.currentPos = $scope.g2.positions[$scope.g2.step];
+      };
+
+      function startAmbientNoise() {
+        try {
+          noiseCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const buf = noiseCtx.createBuffer(1, noiseCtx.sampleRate * 2, noiseCtx.sampleRate);
+          const data = buf.getChannelData(0);
+          for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * 0.07;
+          noiseSource = noiseCtx.createBufferSource();
+          noiseSource.buffer = buf;
+          noiseSource.loop = true;
+          noiseSource.connect(noiseCtx.destination);
+          noiseSource.start();
+        } catch (e) {}
+      }
+
+      function stopAmbientNoise() {
+        try { if (noiseSource) noiseSource.stop(); if (noiseCtx) noiseCtx.close(); } catch (e) {}
+      }
+
+      function startGame3() {
+        $scope.assessment.stage = 'game3';
+        $scope.g3.phase = 1;
+        $scope.g3.showComfortAsk = false;
+        $scope.speak('Memorize the bakery order.', 'تذكر ترتيب الطلبات');
+        playSequence(['🥐', '🧀', '🥛'], false);
+      }
+
+      function playSequence(seq, noisy) {
+        targetSeq = seq; playerSeq = []; acceptingMemory = false;
+        $scope.g3.status = noisy ? '🔊 Busy Market Simulation — Watch Order...' : 'Calm Round — Watch Order...';
+        if (noisy) startAmbientNoise();
+        let idx = 0;
+        const iv = $interval(function() {
+          if (idx < seq.length) $scope.g3.display = seq[idx++];
+          else {
+            $interval.cancel(iv);
+            $scope.g3.display = '❓ Tap ' + seq.length + ' items';
+            $scope.g3.status = 'Your turn! Tap in the exact order.';
+            acceptingMemory = true;
+          }
+        }, 850);
+      }
+
+      $scope.tapMemoryTile = function(item) {
+        if (!acceptingMemory) return;
+        playerSeq.push(item);
+        $scope.g3.display = playerSeq.join('  ');
+        if (playerSeq.length === targetSeq.length) {
+          acceptingMemory = false;
+          const pct = (playerSeq.filter((v, i) => v === targetSeq[i]).length / targetSeq.length) * 100;
+          if ($scope.g3.phase === 1) {
+            telemetry.calmMem = pct;
+            $scope.g3.phase = 2;
+            $timeout(() => playSequence(['🍞', '🥛', '🥐'], true), 700);
+          } else {
+            telemetry.noisyMem = pct;
+            stopAmbientNoise();
+            $scope.g3.showComfortAsk = true;
+          }
+        }
+      };
+
+      $scope.submitTelemetry = function(comfortScore) {
+        const avgRt = telemetry.rts.length ? telemetry.rts.reduce((a, b) => a + b, 0) / telemetry.rts.length : 880;
+        const focusAcc = Math.max(42, ((telemetry.hits / Math.max(1, telemetry.valid)) * 100) - (telemetry.mistakes * 14));
+        const avgOffset = telemetry.offsets.reduce((a, b) => a + b, 0) / Math.max(1, telemetry.offsets.length);
+        const memAvg = (telemetry.calmMem + telemetry.noisyMem) / 2;
+        const distractionRatio = Math.min(1.0, (telemetry.noisyMem + 25) / Math.max(40, telemetry.calmMem + 25)) * comfortScore;
+
+        $http.post('/api/assess', {
+          display_name: $scope.assessment.name || 'Candidate',
+          consent_granted: true,
+          avg_reaction_ms: avgRt,
+          focus_accuracy_pct: focusAcc,
+          avg_drag_offset_px: avgOffset,
+          motor_completion_pct: 100.0,
+          memory_sequence_pct: Math.max(55, memAvg),
+          distraction_performance_ratio: Math.max(0.35, distractionRatio),
+          bright_visual_comfort: comfortScore
+        }).then(res => {
+          $scope.assessment.result = res.data;
+          $scope.assessment.stage = 'done';
+          $scope.refreshLists();
+        });
+      };
+
+      $scope.resetAssessment = function() {
+        $scope.assessment = { name: '', consent: true, stage: 'setup', result: null };
+      };
+
+      $scope.captureMicrophone = async function() {
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+          $scope.$apply(() => { $scope.isRecordingMic = true; $scope.sensorStatus = 'Recording (5s)...'; });
+          const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const analyser = audioCtx.createAnalyser();
+          audioCtx.createMediaStreamSource(stream).connect(analyser);
+          analyser.fftSize = 256;
+          const arr = new Uint8Array(analyser.frequencyBinCount);
+          let samples = [];
+          const iv = setInterval(() => {
+            analyser.getByteFrequencyData(arr);
+            const db = Math.min(95, Math.max(42, Math.round(42 + (arr.reduce((a, b) => a + b, 0) / arr.length) * 0.58)));
+            samples.push(db);
+            $scope.$apply(() => { $scope.wpForm.noise_db = db; });
+          }, 220);
+          setTimeout(() => {
+            clearInterval(iv); stream.getTracks().forEach(t => t.stop()); audioCtx.close();
+            const finalDb = Math.round(samples.reduce((a, b) => a + b, 0) / Math.max(1, samples.length));
+            $scope.$apply(() => {
+              $scope.wpForm.noise_db = finalDb;
+              $scope.isRecordingMic = false;
+              $scope.sensorStatus = 'Captured ✓';
+            });
+          }, 5000);
+        } catch (err) { $scope.sensorStatus = 'Mic blocked — use slider'; }
+      };
+
+      $scope.saveWorkplace = function() {
+        $http.post('/api/workplaces', $scope.wpForm).then(() => { $scope.refreshLists(); $scope.setTab(3); });
+      };
+
+      $scope.loadWorkplacesAndMatches = function() {
+        $http.get('/api/workplaces').then(res => {
+          $scope.workplaces = res.data;
+          if ($scope.workplaces.length && !$scope.selectedWorkplaceId) $scope.selectedWorkplaceId = $scope.workplaces[0].id;
+          $scope.fetchMatches();
+        });
+      };
+
+      $scope.fetchMatches = function() {
+        if (!$scope.selectedWorkplaceId) return;
+        $http.get('/api/match/' + $scope.selectedWorkplaceId).then(res => { $scope.matches = res.data; });
+      };
+
+      $scope.shapWidth = function(val) { return Math.min(100, Math.max(8, Math.abs(val) * 7.5)) + '%'; };
+
+      $scope.initRetentionTab = function() {
+        $http.get('/api/candidates').then(cRes => {
+          $scope.candidates = cRes.data;
+          if ($scope.candidates.length && !$scope.retention.candidate_id) $scope.retention.candidate_id = $scope.candidates[0].id;
+          $http.get('/api/workplaces').then(wRes => {
+            $scope.workplaces = wRes.data;
+            if ($scope.workplaces.length && !$scope.retention.workplace_id) $scope.retention.workplace_id = $scope.workplaces[0].id;
+            $scope.loadRetentionStatus();
+          });
+        });
+      };
+
+      $scope.loadRetentionStatus = function() {
+        if (!$scope.retention.candidate_id || !$scope.retention.workplace_id) return;
+        $http.get('/api/checkins/' + $scope.retention.candidate_id + '/' + $scope.retention.workplace_id)
+          .then(res => { $scope.retention.state = res.data; });
+      };
+
+      $scope.submitDailyCheckin = function() {
+        $http.post('/api/checkins', {
+          candidate_id: $scope.retention.candidate_id,
+          workplace_id: $scope.retention.workplace_id,
+          employee_emoji: $scope.retention.employee_emoji,
+          manager_emoji: $scope.retention.manager_emoji,
+          friction_tag: $scope.retention.friction_tag
+        }).then(res => { $scope.retention.state = res.data; });
+      };
+
+      $scope.simulateDip = async function() {
+        for (let i = 0; i < 3; i++) {
+          await $http.post('/api/checkins', {
+            candidate_id: $scope.retention.candidate_id,
+            workplace_id: $scope.retention.workplace_id,
+            employee_emoji: 1,
+            manager_emoji: 2,
+            friction_tag: 'Noise'
+          });
+        }
+        $scope.loadRetentionStatus();
+      };
+
+      $scope.annualRevenue = function() {
+        return ($scope.biz.companies * $scope.biz.monthlySub * 12) + (($scope.biz.companies * $scope.biz.hiresPerCompany) * $scope.biz.successFee);
+      };
+
+      $scope.annualNetProfit = function() {
+        return $scope.annualRevenue() - ($scope.biz.companies * 400 * 12) - $scope.biz.fixedAnnualCost;
+      };
+    }]);
+  </script>
+</body>
+</html>
